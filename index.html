@@ -1,11 +1,490 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Arsenal FC Japan - 日本のアーセナルサポーター</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, #EF0107 0%, #9C0105 100%);
+            color: #fff;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: 200px;
+            opacity: 0.3;
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            opacity: 0.95;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* ロゴ */
+        .logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+            display: block;
+            object-fit: contain;
+        }
+
+        /* セクション共通スタイル */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even) {
+            background-color: #f8f8f8;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #EF0107;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #EF0107;
+        }
+
+        /* 視聴情報セクション */
+        .watch-section {
+            background: #fff;
+        }
+
+        .watch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .watch-card {
+            background: #fff;
+            border: 2px solid #EF0107;
+            border-radius: 10px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            cursor: pointer;
+        }
+
+        .watch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(239, 1, 7, 0.2);
+        }
+
+        .watch-card.clickable::after {
+            content: '→';
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 2em;
+            color: #EF0107;
+            opacity: 0.3;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .watch-card.clickable {
+            position: relative;
+        }
+
+        .watch-card.clickable:hover::after {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        .watch-card h3 {
+            color: #EF0107;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .watch-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .watch-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .watch-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .watch-card li::before {
+            content: '⚽';
+            position: absolute;
+            left: 0;
+        }
+
+        /* コミュニティセクション */
+        .community-section {
+            background: #f8f8f8;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .community-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .community-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .community-card h3 {
+            color: #EF0107;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .community-card .icon {
+            font-size: 1.5em;
+        }
+
+        .community-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* お問い合わせセクション */
+        .contact-section {
+            background: linear-gradient(135deg, #EF0107 0%, #9C0105 100%);
+            color: #fff;
+        }
+
+        .contact-section h2 {
+            color: #fff;
+        }
+
+        .contact-section h2::after {
+            background: #fff;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #EF0107;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background: #EF0107;
+            color: #fff;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #c00106;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* フッター */
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.2em;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #EF0107;
+        }
+
+        footer p {
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            .tagline {
+                font-size: 1.1em;
+            }
+
+            header {
+                padding: 60px 0;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            .watch-grid,
+            .community-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 30px 20px;
+            }
+        }
+    </style>
 </head>
 <body>
-    
+    <!-- ヘッダー -->
+    <header>
+        <div class="container">
+            <img src="assets/arsenal-logo.png" alt="Arsenal FC Logo" class="logo">
+            <h1>Arsenal FC Japan</h1>
+            <p class="tagline">日本のアーセナルサポーターへ</p>
+            <p class="subtitle">Come On You Gunners!</p>
+        </div>
+    </header>
+
+    <!-- 試合視聴情報セクション -->
+    <section class="watch-section">
+        <div class="container">
+            <h2>試合視聴情報</h2>
+            <div class="watch-grid">
+                <a href="https://www.dazn.com/ja-JP/home" target="_blank" rel="noopener noreferrer" class="watch-card clickable">
+                    <h3>DAZN</h3>
+                    <p>プレミアリーグ全試合をライブ配信</p>
+                    <ul>
+                        <li>月額4,200円（税込）</li>
+                        <li>見逃し配信あり</li>
+                        <li>マルチデバイス対応</li>
+                        <li>ハイライト・インタビュー動画も視聴可能</li>
+                    </ul>
+                </a>
+
+                <a href="https://abema.tv/" target="_blank" rel="noopener noreferrer" class="watch-card clickable">
+                    <h3>ABEMA</h3>
+                    <p>注目試合を厳選配信</p>
+                    <ul>
+                        <li>ABEMAプレミアム: 月額960円（税込）</li>
+                        <li>一部試合は無料配信</li>
+                        <li>解説付きで初心者にも優しい</li>
+                        <li>見逃し配信・ハイライトあり</li>
+                    </ul>
+                </a>
+
+                <div class="watch-card">
+                    <h3>その他の視聴方法</h3>
+                    <p>アーセナル公式サイトでも情報を確認</p>
+                    <ul>
+                        <li>Arsenal.com で試合スケジュール確認</li>
+                        <li>Arsenal アプリで最新情報をチェック</li>
+                        <li>YouTube で公式ハイライト視聴</li>
+                        <li>スポーツバーでの観戦もおすすめ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- サポーターコミュニティセクション -->
+    <section class="community-section">
+        <div class="container">
+            <h2>日本のサポーターコミュニティ</h2>
+            <div class="community-grid">
+                <div class="community-card">
+                    <h3><span class="icon">🍺</span>観戦バー・パブ</h3>
+                    <p>全国各地にアーセナルサポーターが集まる観戦バーがあります。同じ情熱を持つ仲間と一緒に試合を観戦し、勝利の喜びを分かち合いましょう。東京、大阪、名古屋などの主要都市に複数あります。</p>
+                </div>
+
+                <div class="community-card">
+                    <h3><span class="icon">👥</span>ファンクラブ</h3>
+                    <p>日本全国にアーセナルサポーターズクラブが存在します。定期的なミーティングやイベント、チャリティ活動などを通じて、サポーター同士の絆を深めています。新規メンバーも大歓迎です。</p>
+                </div>
+
+                <div class="community-card">
+                    <h3><span class="icon">📱</span>SNSコミュニティ</h3>
+                    <p>Twitter、Facebook、Instagramなどで活発なコミュニティが形成されています。試合の実況、選手の最新情報、移籍情報などをリアルタイムで共有。#ArsenalJapan でつながりましょう。</p>
+                </div>
+
+                <div class="community-card">
+                    <h3><span class="icon">⚽</span>オフライン集まり</h3>
+                    <p>定期的に開催されるファンミーティングやフットサル大会に参加してみませんか？同じ情熱を共有する仲間と実際に会って交流することで、より深い絆が生まれます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- お問い合わせセクション -->
+    <section class="contact-section">
+        <div class="container">
+            <h2>お問い合わせ</h2>
+            <form class="contact-form" action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">お名前 *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">メールアドレス *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">お問い合わせ内容 *</label>
+                    <textarea id="message" name="message" required placeholder="コミュニティへの参加方法、イベント情報、その他ご質問など、お気軽にお問い合わせください。"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">送信する</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#" title="Twitter">Twitter</a>
+                <a href="#" title="Facebook">Facebook</a>
+                <a href="#" title="Instagram">Instagram</a>
+                <a href="#" title="YouTube">YouTube</a>
+            </div>
+            <p>&copy; 2026 Arsenal FC Japan Supporters. All rights reserved.</p>
+            <p>このサイトはファンサイトであり、Arsenal Football Club公式サイトではありません。</p>
+        </div>
+    </footer>
 </body>
 </html>
